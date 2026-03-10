@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tic Tac Toe - Pro Edition</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <div id="login-screen" class="overlay">
+        <div class="modal">
+            <h1>Tic Tac Toe AI</h1>
+            <p>Enter your name to track your progress</p>
+            <input type="text" id="username-input" placeholder="Player Name" maxlength="15">
+            <button onclick="login()">Enter Arena</button>
+        </div>
+    </div>
+
+    <div id="game-screen" class="hidden">
+        <header>
+            <div class="user-info">
+                <span>Welcome, </span>
+                <strong id="display-name">Player</strong>
+            </div>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </header>
+
+        <main class="container">
+            <section class="game-box">
+                <div class="controls">
+                    <label>Difficulty: </label>
+                    <select id="difficulty">
+                        <option value="easy">Easy (Random)</option>
+                        <option value="medium">Medium (Balanced)</option>
+                        <option value="hard" selected>Hard (Unbeatable)</option>
+                    </select>
+                </div>
+
+                <h2 id="status-text">Your Turn (X)</h2>
+
+                <div class="board" id="board">
+                    <div class="cell" data-index="0"></div>
+                    <div class="cell" data-index="1"></div>
+                    <div class="cell" data-index="2"></div>
+                    <div class="cell" data-index="3"></div>
+                    <div class="cell" data-index="4"></div>
+                    <div class="cell" data-index="5"></div>
+                    <div class="cell" data-index="6"></div>
+                    <div class="cell" data-index="7"></div>
+                    <div class="cell" data-index="8"></div>
+                </div>
+
+                <button id="reset-btn" onclick="resetGame()">New Match</button>
+            </section>
+
+            <section class="stats-box">
+                <h3>Your Statistics</h3>
+                <div class="chart-wrapper">
+                    <canvas id="statsChart"></canvas>
+                </div>
+                <div class="numeric-stats">
+                    <p>Wins: <span id="stat-wins">0</span></p>
+                    <p>Losses: <span id="stat-losses">0</span></p>
+                    <p>Draws: <span id="stat-draws">0</span></p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
